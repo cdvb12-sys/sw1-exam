@@ -1,0 +1,1632 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>사복 1급 D-Day</title>
+<meta name="description" content="사회복지사 1급 기출 20~24회를 태블릿에서 바로 풀고, 번호 옆 ①~⑤ 버튼으로 답을 체크해 자동 채점하는 공부 웹앱">
+<meta name="theme-color" content="#2457d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="사복1급">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-2: #eef1f7;
+    --ink: #161a24;
+    --muted: #5d6678;
+    --border: #dfe4ee;
+    --accent: #2457d6;
+    --accent-soft: #e9f0ff;
+    --accent-ink: #ffffff;
+    --ok: #047857;
+    --ok-soft: #e4f6ef;
+    --ok-solid: #047857;
+    --ok-solid-ink: #ffffff;
+    --warn: #b45309;
+    --warn-soft: #fff3df;
+    --bad: #c81e1e;
+    --bad-soft: #fdecec;
+    --bad-solid: #dc2626;
+    --bad-solid-ink: #ffffff;
+    --star: #f59e0b;
+    --shadow: 0 1px 2px rgba(15, 23, 42, .04);
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1117;
+      --surface: #171c25;
+      --surface-2: #222836;
+      --ink: #eef2fa;
+      --muted: #9ba5b8;
+      --border: #2c3445;
+      --accent: #7cb1ff;
+      --accent-soft: #1a2941;
+      --accent-ink: #08111f;
+      --ok: #34d399;
+      --ok-soft: #10261f;
+      --ok-solid: #34d399;
+      --ok-solid-ink: #06231a;
+      --warn: #fbbf24;
+      --warn-soft: #2b2111;
+      --bad: #f87171;
+      --bad-soft: #30171a;
+      --bad-solid: #f87171;
+      --bad-solid-ink: #2a0a0a;
+      --star: #fbbf24;
+      --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1117;
+    --surface: #171c25;
+    --surface-2: #222836;
+    --ink: #eef2fa;
+    --muted: #9ba5b8;
+    --border: #2c3445;
+    --accent: #7cb1ff;
+    --accent-soft: #1a2941;
+    --accent-ink: #08111f;
+    --ok: #34d399;
+    --ok-soft: #10261f;
+    --ok-solid: #34d399;
+    --ok-solid-ink: #06231a;
+    --warn: #fbbf24;
+    --warn-soft: #2b2111;
+    --bad: #f87171;
+    --bad-soft: #30171a;
+    --bad-solid: #f87171;
+    --bad-solid-ink: #2a0a0a;
+    --star: #fbbf24;
+    --shadow: none;
+  }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
+  body { min-height: 100vh; padding: 12px 12px calc(28px + env(safe-area-inset-bottom)); }
+  button, textarea, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+
+  /* ---------- hero ---------- */
+  .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px 18px 14px; margin-bottom: 10px; box-shadow: var(--shadow); }
+  .hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .hero h1 { margin: 0; font-size: clamp(20px, 4.6vw, 25px); font-weight: 800; letter-spacing: -0.02em; }
+  .hero-sub { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+  .hero-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .theme-btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); border-radius: 11px; min-height: 44px; padding: 0 10px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  .dday { background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 19px; padding: 8px 13px; border-radius: 13px; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; white-space: nowrap; }
+  .progress-wrap { margin-top: 12px; }
+  .progress-meta { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+  .progress-bar { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+  .progress-bar.thin { height: 6px; }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width .25s ease; }
+  .cutline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+  .cut-box { background: var(--surface-2); border-radius: 11px; padding: 8px 6px; text-align: center; }
+  .cut-box b { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .cut-box span { display: block; font-size: 14px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  @media (max-width: 480px) { .cutline { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ---------- tabs ---------- */
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: var(--surface); border: 1px solid var(--border); padding: 5px; border-radius: 15px; margin-bottom: 10px; position: sticky; top: 6px; z-index: 30; box-shadow: 0 4px 14px rgba(15, 23, 42, .06); }
+  .tab { border: 0; background: transparent; color: var(--muted); font-size: 13px; font-weight: 700; min-height: 44px; border-radius: 11px; padding: 0 4px; transition: background .15s, color .15s; }
+  .tab.active { background: var(--accent-soft); color: var(--accent); }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow); }
+  .card-title { font-size: 15px; font-weight: 800; margin: 0 0 10px; }
+  .hint { font-size: 12.5px; color: var(--muted); margin: 0 0 8px; line-height: 1.5; }
+
+  /* ---------- buttons ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-size: 13.5px; font-weight: 700; text-decoration: none; line-height: 1.2; text-align: center; transition: transform .06s ease, background .15s; }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.accent { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+  .btn.ghost { background: var(--surface-2); border-color: transparent; color: var(--muted); }
+  .btn.danger-ghost { background: transparent; border-color: var(--border); color: var(--bad); }
+  .btn.sm { padding: 0 11px; font-size: 12.5px; }
+  .btn.wide { width: 100%; }
+  .btn[disabled] { opacity: .55; pointer-events: none; }
+  .btn-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+  /* ---------- solve layout ---------- */
+  .solve-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .solve-side, .solve-main { min-width: 0; }
+  @media (min-width: 1000px) {
+    .solve-layout { grid-template-columns: 288px minmax(0, 1fr); gap: 14px; align-items: start; }
+    .solve-side { position: sticky; top: 68px; max-height: calc(100vh - 80px); overflow: auto; padding-bottom: 2px; scrollbar-width: thin; }
+  }
+
+  .seg-block { margin-bottom: 10px; }
+  .seg-label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+  .seg { display: flex; gap: 5px; }
+  .seg button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 4px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 12.5px; font-weight: 700; white-space: nowrap; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; gap: 1px; }
+  .seg button b { font-size: 13px; }
+  .seg button small { font-size: 10px; font-weight: 600; opacity: .85; }
+  .seg button.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+  .timer-row { display: flex; align-items: stretch; gap: 8px; margin-bottom: 10px; }
+  .timer-box { flex: 1; min-width: 0; background: var(--surface-2); border-radius: 12px; padding: 7px 11px 6px; }
+  .timer-label { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .timer-clock { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .01em; line-height: 1.2; }
+  .timer-clock.warn { color: var(--warn); }
+  .timer-clock.over { color: var(--bad); }
+  .timer-btns { display: flex; flex-direction: column; gap: 4px; }
+  .timer-btns .btn { min-height: 44px; padding: 0 10px; font-size: 12.5px; flex: 1; white-space: nowrap; }
+
+  .ans-progress { margin-bottom: 10px; }
+  .filter-row { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+  .chip { min-height: 44px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+  .chip.active { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+  .chip small { font-weight: 700; opacity: .8; margin-left: 2px; }
+
+  /* ---------- key card ---------- */
+  .key-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .key-head .card-title { margin: 0; }
+  .pill { display: inline-flex; align-items: center; min-height: 24px; padding: 0 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); }
+  .pill.bad { background: var(--bad-soft); color: var(--bad); }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); }
+  .key-desc { font-size: 12px; color: var(--muted); margin: 0 0 6px; line-height: 1.45; }
+  .key-details { margin: 2px 0 8px; border-top: 1px dashed var(--border); padding-top: 4px; }
+  .key-details summary { min-height: 44px; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--accent); cursor: pointer; list-style: none; }
+  .key-details summary::-webkit-details-marker { display: none; }
+  .key-details summary::before { content: "+"; font-weight: 800; font-size: 16px; width: 14px; text-align: center; }
+  .key-details[open] summary::before { content: "−"; }
+  textarea { width: 100%; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-2); padding: 10px; font-size: 13px; line-height: 1.5; resize: vertical; min-height: 88px; }
+  textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+  #keyInput { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: .04em; }
+  .key-preview { font-size: 12px; color: var(--muted); min-height: 18px; margin: 5px 0 7px; line-height: 1.4; }
+  .key-preview.ok { color: var(--ok); }
+  .key-preview.bad { color: var(--bad); }
+
+  /* ---------- result ---------- */
+  .result-card { scroll-margin-top: 76px; }
+  .res-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .res-title { font-size: 14.5px; font-weight: 800; margin-right: 6px; }
+  .res-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+  .res-stat { background: var(--surface-2); border-radius: 12px; padding: 9px 6px; text-align: center; }
+  .res-stat b { display: block; font-size: 23px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .res-stat span { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+  .result-card.is-pass .res-stat:first-child b { color: var(--ok); }
+  .result-card.is-fail .res-stat:first-child b { color: var(--bad); }
+  .res-total { font-size: 13px; font-weight: 700; background: var(--surface-2); border-radius: 11px; padding: 9px 11px; margin-bottom: 10px; line-height: 1.45; }
+  .res-total b { font-weight: 800; }
+  .res-total.ok { color: var(--ok); }
+  .res-total.bad { color: var(--bad); }
+  .res-wrong { font-size: 12.5px; color: var(--muted); font-weight: 700; margin-bottom: 9px; }
+  .res-wrong-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .num-chip { min-height: 44px; min-width: 44px; padding: 0 6px; border-radius: 10px; border: 1px solid var(--border); background: var(--bad-soft); color: var(--bad); font-weight: 800; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .num-chip.blank { background: var(--surface-2); color: var(--muted); }
+  .res-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .res-reflect-note { font-size: 11.5px; color: var(--muted); }
+
+  /* ---------- question grid ---------- */
+  .q-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(296px, 1fr)); gap: 8px; align-items: start; }
+  .q-subject { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 10px 4px 0; font-size: 13px; font-weight: 800; color: var(--ink); }
+  .q-subject:first-child { padding-top: 0; }
+  .q-subject-range { font-size: 11.5px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .q-card { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 6px 7px; min-width: 0; scroll-margin-top: 90px; transition: background .15s, border-color .15s; }
+  .q-row { display: flex; align-items: center; gap: 4px; }
+  .q-num { width: 26px; flex-shrink: 0; text-align: center; font-size: 13px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .q-opts { display: flex; flex: 1; min-width: 0; gap: 3px; }
+  .opt { flex: 1 1 0; min-width: 0; height: 44px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--ink); font-size: 17px; font-weight: 700; padding: 0; display: flex; align-items: center; justify-content: center; transition: background .1s, color .1s, border-color .1s, transform .08s; }
+  .opt:active { transform: scale(.93); }
+  .opt.sel { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .opt.is-correct { background: var(--ok-solid); border-color: var(--ok-solid); color: var(--ok-solid-ink); }
+  .opt.is-wrong { background: var(--bad-solid); border-color: var(--bad-solid); color: var(--bad-solid-ink); }
+  .opt[aria-disabled="true"] { cursor: default; }
+  .opt[aria-disabled="true"]:active { transform: none; }
+  .star { width: 44px; height: 44px; flex-shrink: 0; border-radius: 10px; border: 1px solid transparent; background: transparent; color: var(--muted); font-size: 19px; line-height: 1; padding: 0; }
+  .star[aria-pressed="true"] { color: var(--star); background: var(--warn-soft); }
+  .q-fb { font-size: 12px; font-weight: 700; color: var(--muted); padding: 3px 2px 1px 30px; }
+  .q-card[data-status="ok"] { background: var(--ok-soft); border-color: transparent; }
+  .q-card[data-status="ok"] .q-fb { color: var(--ok); }
+  .q-card[data-status="bad"] { background: var(--bad-soft); border-color: transparent; }
+  .q-card[data-status="bad"] .q-fb { color: var(--bad); }
+  .q-card[data-status="blank"] { border-style: dashed; }
+  .q-card[data-status="blank"] .q-fb { color: var(--muted); }
+  .empty { padding: 28px 12px; text-align: center; color: var(--muted); font-size: 13.5px; background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); }
+  @keyframes qflash { 0% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); } }
+  .q-card.flash { animation: qflash 1.2s ease; }
+
+  /* ---------- floating grade button (mobile) ---------- */
+  .fab { display: none; }
+  @media (max-width: 999px) {
+    .fab { display: flex; align-items: center; justify-content: center; gap: 8px; position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 45; min-height: 50px; padding: 0 20px; border-radius: 999px; border: 0; background: var(--accent); color: var(--accent-ink); font-size: 14px; font-weight: 800; box-shadow: 0 8px 24px rgba(15, 23, 42, .25); white-space: nowrap; }
+    body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  }
+
+  /* ---------- schedule ---------- */
+  .task-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 14px; margin-bottom: 8px; background: var(--surface); cursor: pointer; transition: background .12s, border-color .12s; }
+  .task-item:last-child { margin-bottom: 0; }
+  .task-item.done { background: var(--ok-soft); border-color: transparent; }
+  .task-item.done .task-text { text-decoration: line-through; color: var(--muted); }
+  .chk { width: 24px; height: 24px; border-radius: 8px; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; font-weight: 900; font-size: 14px; color: #fff; background: var(--surface); }
+  .task-item.done .chk { background: var(--ok-solid); border-color: var(--ok-solid); color: var(--ok-solid-ink); }
+  .task-body { flex: 1; min-width: 0; }
+  .task-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+  .task-date { font-size: 13.5px; font-weight: 800; }
+  .badge { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+  .badge.off { background: var(--accent-soft); color: var(--accent); }
+  .badge.warn { background: var(--warn-soft); color: var(--warn); }
+  .badge.exam { background: var(--bad-soft); color: var(--bad); }
+  .task-text { font-size: 13.5px; line-height: 1.45; }
+
+  /* ---------- scores ---------- */
+  .score-row { border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; background: var(--surface); }
+  .score-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; }
+  .score-round { font-weight: 800; font-size: 15px; }
+  .score-status { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+  .score-status.pass { background: var(--ok-soft); color: var(--ok); }
+  .score-status.fail { background: var(--bad-soft); color: var(--bad); }
+  .score-inputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .inp-group label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .inp-group input { width: 100%; min-height: 44px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--ink); font-size: 15px; font-weight: 700; padding: 0 10px; text-align: center; font-variant-numeric: tabular-nums; }
+  .inp-group input:focus { outline: 2px solid var(--accent); outline-offset: 0; background: var(--surface); }
+  .score-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 9px; font-size: 13px; color: var(--muted); }
+  .score-foot b { color: var(--ink); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .muted-hint { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; line-height: 1.45; }
+
+  .backup-card summary { min-height: 44px; display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; font-size: 14.5px; font-weight: 800; }
+  .backup-card summary::-webkit-details-marker { display: none; }
+  .backup-card summary::before { content: "+"; color: var(--accent); font-weight: 800; font-size: 17px; width: 14px; text-align: center; }
+  .backup-card[open] summary::before { content: "−"; }
+  .backup-card[open] summary { margin-bottom: 8px; }
+  .summary-sub { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .backup-card textarea { min-height: 110px; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12px; margin-top: 8px; }
+  .backup-status { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-top: 6px; min-height: 18px; line-height: 1.4; }
+  .backup-status.bad { color: var(--bad); }
+  .backup-status.ok { color: var(--ok); }
+
+  /* ---------- links ---------- */
+  .link-list { display: flex; flex-direction: column; gap: 8px; }
+  .qlink { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; min-height: 48px; }
+  .qlink span.arrow { color: var(--accent); font-weight: 900; }
+  .qlink.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); justify-content: center; margin-top: 6px; }
+  .qlink.primary span.arrow { color: var(--accent-ink); }
+  .note-block { border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; background: var(--surface-2); }
+  .note-block:last-child { margin-bottom: 0; }
+  .note-block b { display: block; font-size: 13.5px; margin-bottom: 4px; }
+  .note-block p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* ---------- toast ---------- */
+  .toast { position: fixed; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); background: var(--ink); color: var(--surface); font-size: 13px; font-weight: 600; padding: 11px 16px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); z-index: 100; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; max-width: calc(100vw - 32px); text-align: center; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>제25회 사복 1급</h1>
+        <p class="hero-sub">2027-01-16(토) 시험 · 원터치 답안 체크 · 자동 채점</p>
+      </div>
+      <div class="hero-right">
+        <button type="button" class="theme-btn" id="themeBtn" aria-label="화면 테마 바꾸기">테마 자동</button>
+        <div class="dday" id="ddayBadge">D-22</div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span>스케줄 진도</span>
+        <span id="progText">0 / 10 완료</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progFill" style="width:0%"></div></div>
+    </div>
+
+    <div class="cutline">
+      <div class="cut-box"><b>합격선 (총점)</b><span>120 / 200</span></div>
+      <div class="cut-box"><b>1교시 과락</b><span>20 / 50</span></div>
+      <div class="cut-box"><b>2교시 과락</b><span>30 / 75</span></div>
+      <div class="cut-box"><b>3교시 과락</b><span>30 / 75</span></div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="사복 1급 메뉴">
+    <button type="button" class="tab active" id="tab-solve" data-tab="solve" role="tab" aria-selected="true" aria-controls="panel-solve">풀이·채점</button>
+    <button type="button" class="tab" id="tab-plan" data-tab="plan" role="tab" aria-selected="false" aria-controls="panel-plan">스케줄</button>
+    <button type="button" class="tab" id="tab-score" data-tab="score" role="tab" aria-selected="false" aria-controls="panel-score">기출 점수</button>
+    <button type="button" class="tab" id="tab-links" data-tab="links" role="tab" aria-selected="false" aria-controls="panel-links">큐넷·요약</button>
+  </nav>
+
+  <!-- ================= 풀이 · 채점 ================= -->
+  <section id="panel-solve" class="panel active" role="tabpanel" aria-labelledby="tab-solve">
+    <div class="solve-layout">
+      <aside class="solve-side">
+        <div class="card control-card">
+          <div class="seg-block">
+            <span class="seg-label" id="roundLabel">회차</span>
+            <div class="seg" id="roundSeg" role="group" aria-labelledby="roundLabel"></div>
+          </div>
+          <div class="seg-block">
+            <span class="seg-label" id="periodLabel">교시</span>
+            <div class="seg" id="periodSeg" role="group" aria-labelledby="periodLabel"></div>
+          </div>
+
+          <div class="timer-row">
+            <div class="timer-box">
+              <div class="timer-label" id="timerLabel">남은 시간 · 50분</div>
+              <div class="timer-clock" id="timerClock" role="timer" aria-live="off">50:00</div>
+            </div>
+            <div class="timer-btns">
+              <button type="button" class="btn primary" id="timerToggle">시작</button>
+              <button type="button" class="btn ghost" id="timerReset">초기화</button>
+            </div>
+          </div>
+
+          <div class="ans-progress">
+            <div class="progress-meta"><span>답안 진행률</span><span id="ansProgress">0 / 50</span></div>
+            <div class="progress-bar thin"><div class="progress-fill" id="ansFill" style="width:0%"></div></div>
+          </div>
+
+          <div class="filter-row" id="filterRow" role="group" aria-label="문항 필터"></div>
+
+          <button type="button" class="btn primary wide" id="gradeBtn">채점하기</button>
+        </div>
+
+        <div class="card key-card" id="keyCard">
+          <div class="key-head">
+            <h2 class="card-title">정답지</h2>
+            <span class="pill" id="keyStatus">없음</span>
+          </div>
+          <p class="key-desc" id="keyDesc"></p>
+          <div class="btn-row">
+            <a class="btn ghost sm" href="https://www.q-net.or.kr/cst003.do?artlSeq=5255336&amp;boardId=Q004&amp;gId=52&amp;gSite=L&amp;id=cst00302&amp;menuType=cst00310" target="_blank" rel="noopener">큐넷 정답지 ↗</a>
+          </div>
+          <details class="key-details" id="keyDetails">
+            <summary>정답 붙여넣기 · 수정</summary>
+            <textarea id="keyInput" rows="4" spellcheck="false" autocomplete="off" placeholder="예) 1 3 4 2 5 ...   /   13425...   /   ① ③ ④ ..."></textarea>
+            <div class="key-preview" id="keyPreview" aria-live="polite"></div>
+            <div class="btn-row">
+              <button type="button" class="btn primary sm" id="keySave">저장</button>
+              <button type="button" class="btn ghost sm" id="keyReset" hidden>기본 정답으로</button>
+            </div>
+          </details>
+          <button type="button" class="btn danger-ghost sm wide" id="clearAnsBtn">이 교시 답안 지우기</button>
+        </div>
+      </aside>
+
+      <div class="solve-main">
+        <div id="resultSlot"></div>
+        <div class="q-grid" id="qGrid"></div>
+        <div class="empty" id="qEmpty" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 스케줄 ================= -->
+  <section id="panel-plan" class="panel" role="tabpanel" aria-labelledby="tab-plan">
+    <div class="card">
+      <h2 class="card-title">연말 4일이 최대 승부처예요</h2>
+      <div id="taskList"></div>
+    </div>
+  </section>
+
+  <!-- ================= 기출 점수 ================= -->
+  <section id="panel-score" class="panel" role="tabpanel" aria-labelledby="tab-score">
+    <div class="card">
+      <h2 class="card-title">회차별 기출 점수 진단</h2>
+      <div id="scoreList"></div>
+      <a class="qlink primary pickle-only" href="prompt:사복 1급 미니앱에 적어둔 기출 점수 보고 과락 위험이랑 약한 과목 벼락치기 요약본 뽑아줘"><span>피클에 점수 분석·요약 요청하기</span></a>
+      <p class="muted-hint">점수를 입력하면 자동 저장되고, 과락 여부와 총점 120점 합격선을 바로 계산해 줘요. '풀이·채점' 탭에서 채점한 뒤 '기출 점수 탭에 반영'을 누르면 그 점수가 여기에 채워져요.</p>
+    </div>
+
+    <details class="card backup-card" id="backupCard">
+      <summary>내보내기 · 불러오기 <span class="summary-sub">폰 ↔ 태블릿 옮기기</span></summary>
+      <p class="hint">기출 점수, 체크한 답안, 별표, 정답지, 스케줄 체크를 한 번에 옮겨요. '내보내기'를 누르면 아래 칸에 JSON이 채워지고, 다른 기기에서 붙여넣은 뒤 '붙여넣은 것 불러오기'를 누르면 돼요.</p>
+      <div class="btn-row">
+        <button type="button" class="btn primary sm" id="btnExport">내보내기 · 복사</button>
+        <button type="button" class="btn ghost sm" id="btnDownload">파일로 저장</button>
+        <button type="button" class="btn ghost sm" id="btnImport">붙여넣은 것 불러오기</button>
+        <label class="btn ghost sm">파일 선택<input type="file" id="fileImport" accept=".json,application/json,text/plain" hidden></label>
+      </div>
+      <textarea id="backupArea" rows="5" spellcheck="false" autocomplete="off" placeholder="여기에 내보낸 JSON을 붙여넣으세요."></textarea>
+      <div class="backup-status" id="backupStatus" aria-live="polite"></div>
+    </details>
+  </section>
+
+  <!-- ================= 큐넷 · 요약 ================= -->
+  <section id="panel-links" class="panel" role="tabpanel" aria-labelledby="tab-links">
+    <div class="card">
+      <h2 class="card-title">큐넷 공식 기출 &amp; 정답</h2>
+      <div class="link-list">
+        <a class="qlink" href="https://www.q-net.or.kr/cst003.do?boardId=Q004&amp;code=1008&amp;gId=52&amp;gSite=L&amp;id=cst00301s01&amp;page=1" target="_blank" rel="noopener"><span>전체 기출목록 (20~24회)</span><span class="arrow">↗</span></a>
+        <a class="qlink" href="https://www.q-net.or.kr/cst003.do?artlSeq=5251924&amp;boardId=Q004&amp;gId=52&amp;gSite=L&amp;id=cst00302&amp;menuType=cst00309" target="_blank" rel="noopener"><span>제24회(2026) 문제지 PDF</span><span class="arrow">↗</span></a>
+        <a class="qlink" href="https://www.q-net.or.kr/cst003.do?artlSeq=5255336&amp;boardId=Q004&amp;gId=52&amp;gSite=L&amp;id=cst00302&amp;menuType=cst00310" target="_blank" rel="noopener"><span>제24회(2026) 최종정답 (A형)</span><span class="arrow">↗</span></a>
+        <a class="qlink" href="https://www.q-net.or.kr/cst003.do?artlSeq=5226924&amp;boardId=Q004&amp;gId=52&amp;gSite=L&amp;id=cst00302&amp;menuType=cst00310" target="_blank" rel="noopener"><span>제23회(2025) 최종정답 PDF</span><span class="arrow">↗</span></a>
+        <a class="qlink" href="https://www.q-net.or.kr/cst003.do?artlSeq=5212808&amp;boardId=Q004&amp;gId=52&amp;gSite=L&amp;id=cst00302&amp;menuType=cst00309" target="_blank" rel="noopener"><span>제22회(2024) 문제지 HWP</span><span class="arrow">↗</span></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">정답지 안내</h2>
+      <div class="note-block">
+        <b>제24회 최종정답 내장 (A형)</b>
+        <p>제24회(2026-01-17 시행) A형 최종정답을 앱에 넣어 뒀어요. 출처는 Q-Net 최종정답 게시물(2026-08-18 등록)의 HWP 원문이에요. 다른 회차는 큐넷 정답지에서 복사해 '풀이·채점' 탭의 정답지 칸에 붙여넣으면 그대로 채점돼요.</p>
+      </div>
+      <div class="note-block">
+        <b>정답 붙여넣기 형식</b>
+        <p>“1 3 4 2 5 …”처럼 띄어 쓴 정답, “13425…”처럼 붙여 쓴 정답, “① ③ ④ …” 기호, 문제번호가 붙은 큐넷 표 복사본까지 모두 인식해요.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">과목별 핵심 포인트</h2>
+      <div class="note-block">
+        <b>1교시 · 인행사 &amp; 조사론 (최우선)</b>
+        <p>피아제·에릭슨·프로이트·콜버그·매슬로 발달단계 비교, 신뢰도·타당도·척도(명목/서열/등간/비율)·표집방법·실험설계 집중 암기.</p>
+      </div>
+      <div class="note-block">
+        <b>2교시 · 실천·기술·지역사회</b>
+        <p>현직 감각으로 기출 점검하되 면접기술, 집단발달단계, 로스만 3모형(지역사회개발·사회계획·사회행동) 용어 구분 확실히.</p>
+      </div>
+      <div class="note-block">
+        <b>3교시 · 정책·행정·법제론</b>
+        <p>경찰 수험 법령 감각 살리고, 5대 사회보험·기초보장·전달체계 숫자 및 최신 개정 내용 위주로 마무리.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<button type="button" class="fab" id="fabGrade">채점하기</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="text-align:center;padding:20px">이 페이지는 JavaScript가 켜져 있어야 동작해요.</p></noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     상수 · 데이터
+     ============================================================ */
+  var EXAM_UTC = Date.UTC(2027, 0, 16);          // 2027-01-16 (KST 기준 날짜)
+  var ROUNDS = [24, 23, 22, 21, 20];
+  var PERIODS = {
+    1: { count: 50, min: 50, pass: 20, subj: [
+      { from: 1, to: 25, name: '인간행동과 사회환경' },
+      { from: 26, to: 50, name: '사회복지조사론' }
+    ] },
+    2: { count: 75, min: 75, pass: 30, subj: [
+      { from: 1, to: 25, name: '사회복지실천론' },
+      { from: 26, to: 50, name: '사회복지실천기술론' },
+      { from: 51, to: 75, name: '지역사회복지론' }
+    ] },
+    3: { count: 75, min: 75, pass: 30, subj: [
+      { from: 1, to: 25, name: '사회복지정책론' },
+      { from: 26, to: 50, name: '사회복지행정론' },
+      { from: 51, to: 75, name: '사회복지법제론' }
+    ] }
+  };
+  var CIRC = ['', '①', '②', '③', '④', '⑤'];
+
+  // Q-Net 2026년 제24회 사회복지사1급 자격시험 최종정답 (A형)
+  // 출처: https://www.q-net.or.kr/cst003.do?artlSeq=5255336&boardId=Q004&gId=52&gSite=L&id=cst00302&menuType=cst00310
+  //       2026-08-18 게시 HWP 원문을 그대로 옮김
+  var OFFICIAL = {
+    24: {
+      1: '25234331551414522152414235213215434213241353452434',
+      2: '452543243231453141255532341334314334234152551522242245323154524311534515234',
+      3: '212453531432115452435142311254242422154535343521333535145224125134525244231'
+    }
+  };
+  var OFFICIAL_LABEL = 'Q-Net 제24회 최종정답 (A형 · 2026-08-18 게시)';
+
+  var TASKS = [
+    { id: 'd1225', date: '12/25(금)', tag: '휴무', cls: 'off', text: '24회 시간 안 재고 풀기 + 해설 (현재 점수 진단)' },
+    { id: 'd1226', date: '12/26(토)', tag: '휴무 · 오전 일정', cls: 'off', text: '23회 풀기 + 1교시(인행사·조사론) 오답 정리' },
+    { id: 'd1227', date: '12/27(일)', tag: '근무', cls: '', text: '틈새 30분: 조사론(신뢰도·타당도·척도) 암기' },
+    { id: 'd1228', date: '12/28(월)', tag: '연가 · 법원일지 마감', cls: 'off', text: '마감 후 22회 풀기 + 2교시(실천·기술·지역) 정리' },
+    { id: 'd1229', date: '12/29~30', tag: '당직 · 겨울캠프', cls: 'warn', text: '틈새 암기만 (인행사 학자·발달단계)' },
+    { id: 'd1231', date: '12/31(목)', tag: '연가', cls: 'off', text: '24·23·22회 틀린 선지 싹 다 재풀이' },
+    { id: 'd0101', date: '1/1~1/6', tag: '근무·휴무', cls: '', text: '3교시(정책·행정·법제론 숫자/개정법) + 21·20회 회독' },
+    { id: 'd0107', date: '1/7~1/8', tag: '수련회', cls: 'warn', text: '이동·쉬는 시간만 요약본 눈으로 훑기' },
+    { id: 'd0109', date: '1/9~1/15', tag: '파이널', cls: 'off', text: '실전 시간(50/75/75분) 재고 재풀이 + 1~2장 단권화' },
+    { id: 'd0116', date: '1/16(토)', tag: '시험일', cls: 'exam', text: '오전 입실 · 가답안 17:00 공개' }
+  ];
+
+  /* ============================================================
+     저장소 (localStorage 실패 시 메모리 대체)
+     ============================================================ */
+  var mem = {};
+  function lsGet(k) {
+    try { return window.localStorage.getItem(k); } catch (e) {
+      return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
+    }
+  }
+  function lsSet(k, v) {
+    try { window.localStorage.setItem(k, String(v)); } catch (e) { mem[k] = String(v); }
+  }
+  function lsDel(k) {
+    try { window.localStorage.removeItem(k); } catch (e) { delete mem[k]; }
+  }
+  function ssGet(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) { /* 무시 */ } }
+
+  function kAns(r, p) { return 'sw1_ans_' + r + '_' + p; }
+  function kFlg(r, p) { return 'sw1_flg_' + r + '_' + p; }
+  function kKey(r, p) { return 'sw1_key_' + r + '_' + p; }
+  function kGraded(r, p) { return 'sw1_graded_' + r + '_' + p; }
+  function kScore(r, p) { return 'sw1_s_' + r + '_' + p; }
+  function kTimer(r, p) { return 'sw1_timer_' + r + '_' + p; }
+  var THEME_KEY = 'sw1_theme';
+
+  /* ============================================================
+     상태
+     ============================================================ */
+  var state = { round: 24, period: 1, filter: 'all' };
+  var cur = null;
+
+  function officialKey(r, p) {
+    return (OFFICIAL[r] && OFFICIAL[r][p]) ? OFFICIAL[r][p] : null;
+  }
+  function getKey(r, p) {
+    var saved = lsGet(kKey(r, p));
+    var count = PERIODS[p].count;
+    if (saved && saved.length === count && /^[1-5]+$/.test(saved)) return saved;
+    return officialKey(r, p);
+  }
+  function keySource(r, p) {
+    var saved = lsGet(kKey(r, p));
+    var count = PERIODS[p].count;
+    if (saved && saved.length === count && /^[1-5]+$/.test(saved)) {
+      if (officialKey(r, p) === saved) return 'official';
+      return 'custom';
+    }
+    if (officialKey(r, p)) return 'official';
+    return 'none';
+  }
+  function getAnswers(r, p) {
+    var count = PERIODS[p].count;
+    var s = lsGet(kAns(r, p)) || '';
+    if (!/^[0-5]+$/.test(s)) s = '';
+    while (s.length < count) s += '0';
+    return s.slice(0, count);
+  }
+  function getFlags(r, p) {
+    var count = PERIODS[p].count;
+    var s = lsGet(kFlg(r, p)) || '';
+    if (!/^[01]+$/.test(s)) s = '';
+    while (s.length < count) s += '0';
+    return s.slice(0, count);
+  }
+
+  function loadSession() {
+    var P = PERIODS[state.period];
+    var ans = getAnswers(state.round, state.period).split('');
+    var flg = getFlags(state.round, state.period).split('');
+    var key = getKey(state.round, state.period);
+    cur = {
+      round: state.round,
+      period: state.period,
+      count: P.count,
+      pass: P.pass,
+      min: P.min,
+      answers: ans,
+      flags: flg,
+      key: key,
+      keySource: keySource(state.round, state.period),
+      graded: lsGet(kGraded(state.round, state.period)) === '1' && !!key
+    };
+  }
+
+  /* ============================================================
+     토스트
+     ============================================================ */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  /* ============================================================
+     D-Day · 테마 · 탭
+     ============================================================ */
+  function updateDday() {
+    var nowK = new Date(Date.now() + 9 * 3600 * 1000);
+    var todayUTC = Date.UTC(nowK.getUTCFullYear(), nowK.getUTCMonth(), nowK.getUTCDate());
+    var diff = Math.round((EXAM_UTC - todayUTC) / 86400000);
+    var el = document.getElementById('ddayBadge');
+    el.textContent = diff > 0 ? ('D-' + diff) : (diff === 0 ? 'D-DAY' : ('D+' + (-diff)));
+  }
+
+  function readTheme() {
+    var t = lsGet(THEME_KEY);
+    return (t === 'light' || t === 'dark') ? t : 'auto';
+  }
+  function applyTheme(mode) {
+    var root = document.documentElement;
+    if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode);
+    else root.removeAttribute('data-theme');
+    var btn = document.getElementById('themeBtn');
+    btn.textContent = mode === 'auto' ? '테마 자동' : (mode === 'light' ? '테마 밝게' : '테마 어둡게');
+  }
+
+  function switchTab(target) {
+    document.querySelectorAll('.tab').forEach(function (b) {
+      var on = b.dataset.tab === target;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.panel').forEach(function (p) {
+      p.classList.toggle('active', p.id === 'panel-' + target);
+    });
+    ssSet('sw1_tab', target);
+  }
+  function initTabs() {
+    document.querySelectorAll('.tab').forEach(function (btn) {
+      btn.addEventListener('click', function () { switchTab(btn.dataset.tab); });
+    });
+    var saved = ssGet('sw1_tab');
+    if (saved && document.getElementById('panel-' + saved)) switchTab(saved);
+    else switchTab('solve');
+  }
+
+  /* ============================================================
+     정답지 파서 (공백·줄바꿈·①~⑤·문제번호 표까지)
+     ============================================================ */
+  function parseAnswerKey(raw, N) {
+    var t = String(raw == null ? '' : raw);
+    t = t.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); });
+    var circMap = {
+      '①': '1', '②': '2', '③': '3', '④': '4', '⑤': '5',
+      '➀': '1', '➁': '2', '➂': '3', '➃': '4', '➄': '5',
+      '❶': '1', '❷': '2', '❸': '3', '❹': '4', '❺': '5'
+    };
+    t = t.replace(/[①②③④⑤➀➁➂➃➄❶❷❸❹❺]/g, function (c) { return circMap[c]; });
+    t = t.replace(/(정답|답안|정답지|번호|문항)/g, ' ');
+    var tokens = t.match(/\d+/g) || [];
+    if (!tokens.length) return { ok: false, message: '숫자를 찾지 못했어요. 정답을 붙여넣어 주세요.' };
+
+    var i, ok, out;
+
+    // 1) 공백/줄바꿈으로 나열한 정답 N개 (한 자리 1~5)
+    if (tokens.length === N) {
+      ok = true;
+      for (i = 0; i < N; i++) {
+        if (tokens[i].length !== 1 || '12345'.indexOf(tokens[i]) < 0) { ok = false; break; }
+      }
+      if (ok) return { ok: true, key: tokens.join('') };
+    }
+
+    // 2) 붙여 쓴 정답 N자리
+    if (tokens.length === 1) {
+      var s = tokens[0];
+      if (s.length === N && /^[1-5]+$/.test(s)) return { ok: true, key: s };
+      if (s.length === 2 * N && /^[1-5]+$/.test(s)) {
+        // "1 2 2 5 ..." 를 공백 없이 붙인 형태: 앞 N자리가 문제번호 1..N 인지 확인
+        var seq = true;
+        for (i = 0; i < N; i++) {
+          if (s.charAt(i) !== String((i + 1) % 10 === 0 ? 0 : (i + 1)).slice(-1)) { seq = false; break; }
+        }
+        if (seq) {
+          var rest = s.slice(N);
+          if (/^[1-5]+$/.test(rest)) return { ok: true, key: rest };
+        }
+      }
+    }
+
+    // 3) 문제번호 + 정답 쌍 (예: "1 2 2 5 3 2 ...", "1. ② 2. ⑤ ...", 큐넷 HWP 표 복사)
+    //    토큰 어디에서 시작하든 N쌍이 정확히 1..N 순서로 이어지는 구간을 찾는다.
+    for (var st = 0; st + 2 * N <= tokens.length; st++) {
+      ok = true;
+      for (i = 0; i < N; i++) {
+        if (tokens[st + 2 * i] !== String(i + 1)) { ok = false; break; }
+        var a = tokens[st + 2 * i + 1];
+        if (a.length !== 1 || '12345'.indexOf(a) < 0) { ok = false; break; }
+      }
+      if (ok) {
+        out = '';
+        for (i = 0; i < N; i++) out += tokens[st + 2 * i + 1];
+        return { ok: true, key: out };
+      }
+    }
+
+    // 4) 한 자리 숫자만 있는데 개수가 N이 아닌 경우 → 개수 안내
+    var allSmall = true, singles = 0;
+    for (i = 0; i < tokens.length; i++) {
+      if (tokens[i].length === 1 && '12345'.indexOf(tokens[i]) >= 0) singles++;
+      else allSmall = false;
+    }
+    if (allSmall) {
+      return { ok: false, message: N + '문항이 필요한데 ' + singles + '개를 읽었어요. ' + N + '개인지 확인해 주세요.' };
+    }
+    return { ok: false, message: N + '문항 정답을 모두 읽지 못했어요. 붙여넣은 내용을 확인해 주세요. 예) 1 3 4 2 5 … / 13425…' };
+  }
+
+  function formatKey(k) {
+    if (!k) return '';
+    return k.replace(/(.{5})/g, '$1 ').trim();
+  }
+
+  /* ============================================================
+     채점 계산
+     ============================================================ */
+  function gradeFor(r, p) {
+    var count = PERIODS[p].count;
+    var key = getKey(r, p);
+    if (!key) return null;
+    var ans = getAnswers(r, p);
+    var correct = 0;
+    var wrong = [];
+    var blank = [];
+    for (var i = 0; i < count; i++) {
+      var a = ans.charAt(i) || '0';
+      if (a === '0') blank.push(i + 1);
+      else if (a === key.charAt(i)) correct++;
+      else wrong.push(i + 1);
+    }
+    return { correct: correct, wrong: wrong, blank: blank, count: count };
+  }
+
+  function roundTotal(r) {
+    var total = 0, graded = 0;
+    var fails = [], missing = [];
+    for (var p = 1; p <= 3; p++) {
+      if (lsGet(kGraded(r, p)) === '1' && getKey(r, p)) {
+        var g = gradeFor(r, p);
+        total += g.correct;
+        graded++;
+        if (g.correct < PERIODS[p].pass) fails.push(p + '교시');
+      } else {
+        missing.push(p + '교시');
+      }
+    }
+    return { total: total, graded: graded, fails: fails, missing: missing };
+  }
+
+  function countAnswered() {
+    var n = 0;
+    for (var i = 0; i < cur.count; i++) if (cur.answers[i] !== '0') n++;
+    return n;
+  }
+  function countStarred() {
+    var n = 0;
+    for (var i = 0; i < cur.count; i++) if (cur.flags[i] === '1') n++;
+    return n;
+  }
+
+  /* ============================================================
+     풀이 화면 렌더
+     ============================================================ */
+  function renderSegments() {
+    var rs = document.getElementById('roundSeg');
+    rs.innerHTML = ROUNDS.map(function (r) {
+      var on = r === state.round;
+      return '<button type="button" data-round="' + r + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (on ? ' class="active"' : '') + '>' + r + '회</button>';
+    }).join('');
+    var ps = document.getElementById('periodSeg');
+    ps.innerHTML = [1, 2, 3].map(function (p) {
+      var P = PERIODS[p];
+      var on = p === state.period;
+      return '<button type="button" data-period="' + p + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (on ? ' class="active"' : '') + '><b>' + p + '교시</b><small>1~' + P.count + ' · ' + P.min + '분</small></button>';
+    }).join('');
+  }
+
+  function renderKeyCard() {
+    var st = document.getElementById('keyStatus');
+    var desc = document.getElementById('keyDesc');
+    if (cur.keySource === 'official') {
+      st.textContent = '공식 정답 내장';
+      st.className = 'pill ok';
+      desc.textContent = OFFICIAL_LABEL + ' · ' + cur.count + '문항';
+    } else if (cur.keySource === 'custom') {
+      st.textContent = '입력됨';
+      st.className = 'pill ok';
+      desc.textContent = '직접 붙여넣은 정답지 · ' + cur.count + '문항';
+    } else {
+      st.textContent = '없음';
+      st.className = 'pill warn';
+      desc.textContent = '정답지를 붙여넣으면 채점할 수 있어요. 큐넷 확정정답을 그대로 복사해 넣으세요.';
+    }
+    var resetBtn = document.getElementById('keyReset');
+    var off = officialKey(state.round, state.period);
+    var saved = lsGet(kKey(state.round, state.period));
+    if (off && saved !== null && saved !== off) resetBtn.hidden = false;
+    else resetBtn.hidden = true;
+  }
+
+  function syncKeyInput() {
+    var input = document.getElementById('keyInput');
+    input.value = formatKey(cur.key);
+    var el = document.getElementById('keyPreview');
+    if (cur.key) {
+      el.textContent = cur.count + '문항 정답지가 준비돼 있어요.';
+      el.className = 'key-preview ok';
+    } else {
+      el.textContent = '아직 정답지가 없어요.';
+      el.className = 'key-preview';
+    }
+  }
+
+  function updateControls() {
+    document.querySelectorAll('#roundSeg button').forEach(function (b) {
+      var on = Number(b.dataset.round) === state.round;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('#periodSeg button').forEach(function (b) {
+      var on = Number(b.dataset.period) === state.period;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    var answered = countAnswered();
+    document.getElementById('ansProgress').textContent = answered + ' / ' + cur.count;
+    document.getElementById('ansFill').style.width = Math.round(answered / cur.count * 100) + '%';
+
+    var g = cur.graded ? gradeFor(cur.round, cur.period) : null;
+    if (!g && state.filter === 'wrong') state.filter = 'all';
+    if (state.filter === 'todo' && answered === cur.count) { /* 빈 목록 안내는 renderGrid에서 */ }
+    var starred = countStarred();
+    var fhtml = '';
+    fhtml += '<button type="button" class="chip' + (state.filter === 'all' ? ' active' : '') + '" data-filter="all">전체 <small>' + cur.count + '</small></button>';
+    fhtml += '<button type="button" class="chip' + (state.filter === 'todo' ? ' active' : '') + '" data-filter="todo">안 푼 것 <small>' + (cur.count - answered) + '</small></button>';
+    fhtml += '<button type="button" class="chip' + (state.filter === 'star' ? ' active' : '') + '" data-filter="star">★ 별표 <small>' + starred + '</small></button>';
+    if (g) fhtml += '<button type="button" class="chip' + (state.filter === 'wrong' ? ' active' : '') + '" data-filter="wrong">틀린 것 <small>' + (g.wrong.length + g.blank.length) + '</small></button>';
+    document.getElementById('filterRow').innerHTML = fhtml;
+
+    var gb = document.getElementById('gradeBtn');
+    var fab = document.getElementById('fabGrade');
+    if (cur.graded && g) {
+      gb.textContent = '채점 결과 보기';
+      gb.className = 'btn accent wide';
+      fab.textContent = '채점 결과 보기 · ' + g.correct + '/' + cur.count;
+    } else {
+      gb.textContent = '채점하기';
+      gb.className = 'btn primary wide';
+      fab.textContent = '채점하기 · ' + answered + '/' + cur.count;
+    }
+    renderKeyCard();
+  }
+
+  function cardHTML(q) {
+    var opts = '';
+    for (var v = 1; v <= 5; v++) {
+      opts += '<button type="button" class="opt" data-v="' + v + '" aria-pressed="false" aria-label="' + q + '번 답 ' + v + '">' + CIRC[v] + '</button>';
+    }
+    return '<article class="q-card" id="qcard-' + q + '" data-q="' + q + '" data-status="none">' +
+      '<div class="q-row">' +
+        '<span class="q-num" aria-hidden="true">' + q + '</span>' +
+        '<div class="q-opts" role="group" aria-label="' + q + '번 답 선택">' + opts + '</div>' +
+        '<button type="button" class="star" aria-pressed="false" aria-label="' + q + '번 헷갈림 별표">☆</button>' +
+      '</div>' +
+      '<div class="q-fb" hidden></div>' +
+    '</article>';
+  }
+
+  function paintCard(card, q) {
+    var idx = q - 1;
+    var a = cur.answers[idx];
+    var star = cur.flags[idx] === '1';
+    card.classList.toggle('starred', star);
+    var starBtn = card.querySelector('.star');
+    starBtn.textContent = star ? '★' : '☆';
+    starBtn.setAttribute('aria-pressed', star ? 'true' : 'false');
+
+    var btns = card.querySelectorAll('.opt');
+    var keyIdx = cur.key ? cur.key.charAt(idx) : '';
+    var status = 'none';
+    if (cur.graded) {
+      if (a === '0') status = 'blank';
+      else if (a === keyIdx) status = 'ok';
+      else status = 'bad';
+    }
+    card.dataset.status = status;
+
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var v = b.dataset.v;
+      var sel = a === v;
+      b.classList.toggle('sel', sel);
+      b.setAttribute('aria-pressed', sel ? 'true' : 'false');
+      b.classList.toggle('is-correct', !!(cur.graded && v === keyIdx));
+      b.classList.toggle('is-wrong', !!(cur.graded && sel && v !== keyIdx));
+      if (cur.graded) b.setAttribute('aria-disabled', 'true');
+      else b.removeAttribute('aria-disabled');
+    }
+    var fb = card.querySelector('.q-fb');
+    if (cur.graded) {
+      if (status === 'ok') fb.textContent = '정답 ' + CIRC[Number(a)];
+      else if (status === 'bad') fb.textContent = '내 답 ' + CIRC[Number(a)] + ' · 정답 ' + CIRC[Number(keyIdx)];
+      else fb.textContent = '빈칸 · 정답 ' + CIRC[Number(keyIdx)];
+      fb.hidden = false;
+    } else {
+      fb.hidden = true;
+      fb.textContent = '';
+    }
+  }
+
+  function renderGrid() {
+    var grid = document.getElementById('qGrid');
+    var emptyEl = document.getElementById('qEmpty');
+    var P = PERIODS[cur.period];
+    var g = cur.graded ? gradeFor(cur.round, cur.period) : null;
+    var badSet = {};
+    if (g) {
+      g.wrong.forEach(function (q) { badSet[q] = true; });
+      g.blank.forEach(function (q) { badSet[q] = true; });
+    }
+    var html = '';
+    for (var s = 0; s < P.subj.length; s++) {
+      var S = P.subj[s];
+      var cards = '';
+      for (var q = S.from; q <= S.to; q++) {
+        var a = cur.answers[q - 1];
+        if (state.filter === 'todo' && a !== '0') continue;
+        if (state.filter === 'star' && cur.flags[q - 1] !== '1') continue;
+        if (state.filter === 'wrong' && !badSet[q]) continue;
+        cards += cardHTML(q);
+      }
+      if (cards) {
+        html += '<div class="q-subject"><span>' + S.name + '</span><span class="q-subject-range">' + S.from + '~' + S.to + '번</span></div>' + cards;
+      }
+    }
+    grid.innerHTML = html;
+    grid.hidden = html === '';
+    if (html === '') {
+      emptyEl.hidden = false;
+      if (state.filter === 'todo') emptyEl.textContent = '안 푼 문항이 없어요. 이 교시를 다 답했어요!';
+      else if (state.filter === 'star') emptyEl.textContent = '별표한 문항이 없어요. 헷갈리는 번호의 ☆를 누르면 모아 볼 수 있어요.';
+      else if (state.filter === 'wrong') emptyEl.textContent = '틀린 문항이 없어요!';
+      else emptyEl.textContent = '문항이 없어요.';
+    } else {
+      emptyEl.hidden = true;
+    }
+    var nodes = grid.querySelectorAll('.q-card');
+    for (var i = 0; i < nodes.length; i++) paintCard(nodes[i], Number(nodes[i].dataset.q));
+  }
+
+  function renderResult() {
+    var slot = document.getElementById('resultSlot');
+    if (!cur.graded) { slot.innerHTML = ''; return; }
+    var g = gradeFor(cur.round, cur.period);
+    if (!g) { slot.innerHTML = ''; return; }
+    var passPeriod = g.correct >= cur.pass;
+    var rt = roundTotal(cur.round);
+    var reflected = lsGet(kScore(cur.round, cur.period)) === String(g.correct);
+
+    var totalCls = '';
+    var totalText = '';
+    if (rt.graded === 3) {
+      totalText = '총점 <b>' + rt.total + ' / 200</b> · ';
+      if (rt.fails.length) { totalText += '과락 (' + rt.fails.join('·') + ')'; totalCls = 'bad'; }
+      else if (rt.total >= 120) { totalText += '합격권 (120점 이상, 과락 없음)'; totalCls = 'ok'; }
+      else { totalText += (120 - rt.total) + '점 부족'; totalCls = 'bad'; }
+    } else if (rt.graded > 1) {
+      totalText = '채점한 ' + rt.graded + '개 교시 합계 <b>' + rt.total + ' / 200</b> · 남은 교시: ' + rt.missing.join(', ');
+    } else {
+      totalText = '총점 판정은 3교시를 모두 채점하면 나와요.';
+    }
+
+    var wrongChips = g.wrong.map(function (q) {
+      return '<button type="button" class="num-chip" data-jump="' + q + '" aria-label="' + q + '번 문항으로 이동">' + q + '</button>';
+    }).join('');
+    var blankChips = g.blank.map(function (q) {
+      return '<button type="button" class="num-chip blank" data-jump="' + q + '" aria-label="' + q + '번 문항으로 이동">' + q + '</button>';
+    }).join('');
+
+    var h = '<section class="card result-card ' + (passPeriod ? 'is-pass' : 'is-fail') + '" aria-label="채점 결과">';
+    h += '<div class="res-head"><div><span class="res-title">제' + cur.round + '회 · ' + cur.period + '교시 채점 결과</span>';
+    h += '<span class="pill ' + (passPeriod ? 'ok' : 'bad') + '">' + (passPeriod ? '과락선 ' + cur.pass + '점 통과' : '과락 (과락선 ' + cur.pass + '점)') + '</span></div>';
+    h += '<button type="button" class="btn ghost sm" data-act="cancel">채점 취소</button></div>';
+    h += '<div class="res-stats">';
+    h += '<div class="res-stat"><b>' + g.correct + '</b><span>맞은 개수 / ' + cur.count + '</span></div>';
+    h += '<div class="res-stat"><b>' + g.correct + '</b><span>점수 / ' + cur.count + '점</span></div>';
+    h += '<div class="res-stat"><b>' + (g.count - g.correct) + '</b><span>틀림' + (g.blank.length ? ' (빈칸 ' + g.blank.length + ')' : '') + '</span></div>';
+    h += '</div>';
+    h += '<div class="res-total ' + totalCls + '">' + totalText + '</div>';
+    if (g.wrong.length) h += '<div class="res-wrong"><span>틀린 번호</span> <span style="font-weight:600">(누르면 그 문항으로 이동)</span><div class="res-wrong-list">' + wrongChips + '</div></div>';
+    if (g.blank.length) h += '<div class="res-wrong"><span>빈칸 번호</span><div class="res-wrong-list">' + blankChips + '</div></div>';
+    h += '<div class="res-actions">';
+    if (reflected) h += '<button type="button" class="btn ghost sm" disabled>기출 점수에 반영됨 (' + g.correct + '점)</button>';
+    else h += '<button type="button" class="btn primary sm" data-act="reflect">기출 점수 탭에 반영</button>';
+    h += '</div></section>';
+
+    slot.innerHTML = h;
+  }
+
+  /* ============================================================
+     타이머
+     ============================================================ */
+  function readTimer(r, p) {
+    var t = null;
+    try { t = JSON.parse(lsGet(kTimer(r, p)) || 'null'); } catch (e) { t = null; }
+    if (!t || typeof t !== 'object') t = { elapsed: 0, running: false, start: 0 };
+    if (typeof t.elapsed !== 'number' || !isFinite(t.elapsed) || t.elapsed < 0) t.elapsed = 0;
+    t.running = !!t.running;
+    t.start = Number(t.start) || 0;
+    return t;
+  }
+  function timerElapsed(t) {
+    var e = Number(t.elapsed) || 0;
+    if (t.running && t.start > 0) e += (Date.now() - t.start) / 1000;
+    return Math.max(0, e);
+  }
+  function pauseTimerIfRunning() {
+    var t = readTimer(cur.round, cur.period);
+    if (t.running) {
+      var e = Math.min(cur.min * 60, timerElapsed(t));
+      lsSet(kTimer(cur.round, cur.period), JSON.stringify({ elapsed: Math.floor(e), running: false, start: 0 }));
+    }
+  }
+  function updateTimerUI() {
+    if (!cur) return;
+    var t = readTimer(cur.round, cur.period);
+    var limit = cur.min * 60;
+    var e = timerElapsed(t);
+    if (t.running && e >= limit) {
+      lsSet(kTimer(cur.round, cur.period), JSON.stringify({ elapsed: limit, running: false, start: 0 }));
+      t = readTimer(cur.round, cur.period);
+      e = limit;
+      toast('시험 시간이 끝났어요. 채점해 보세요.');
+    }
+    var remain = Math.max(0, limit - Math.floor(e));
+    var mm = String(Math.floor(remain / 60));
+    var ss = String(remain % 60);
+    if (mm.length < 2) mm = '0' + mm;
+    if (ss.length < 2) ss = '0' + ss;
+    var clock = document.getElementById('timerClock');
+    clock.textContent = mm + ':' + ss;
+    clock.classList.toggle('warn', remain <= 300 && remain > 0);
+    clock.classList.toggle('over', remain === 0);
+    document.getElementById('timerLabel').textContent = '남은 시간 · ' + cur.min + '분' + (t.running ? ' (진행 중)' : (e > 0 && remain > 0 ? ' (일시정지)' : ''));
+    var tg = document.getElementById('timerToggle');
+    tg.textContent = t.running ? '일시정지' : (remain === 0 ? '종료' : (e > 0 ? '계속' : '시작'));
+    tg.disabled = (!t.running && remain === 0);
+  }
+
+  /* ============================================================
+     세션 선택 · 렌더
+     ============================================================ */
+  function renderAllSolve() {
+    updateControls();
+    renderGrid();
+    renderResult();
+    updateTimerUI();
+  }
+
+  function selectSession(r, p) {
+    if (r === state.round && p === state.period) return;
+    pauseTimerIfRunning();
+    state.round = r;
+    state.period = p;
+    state.filter = 'all';
+    ssSet('sw1_sel', JSON.stringify({ round: r, period: p }));
+    loadSession();
+    renderSegments();
+    syncKeyInput();
+    renderAllSolve();
+  }
+
+  /* ============================================================
+     답 체크 · 별표 · 채점 · 반영
+     ============================================================ */
+  var rerenderTimer = null;
+  function scheduleGridRerender() {
+    if (rerenderTimer) clearTimeout(rerenderTimer);
+    rerenderTimer = setTimeout(function () { rerenderTimer = null; renderGrid(); updateControls(); }, 140);
+  }
+
+  function pickAnswer(q, v) {
+    if (cur.graded) {
+      toast('채점 후에는 답을 바꿀 수 없어요. 다시 풀려면 채점 취소를 눌러 주세요.');
+      return;
+    }
+    var idx = q - 1;
+    var prev = cur.answers[idx];
+    var next = prev === String(v) ? '0' : String(v);
+    cur.answers[idx] = next;
+    lsSet(kAns(cur.round, cur.period), cur.answers.join(''));
+    var card = document.getElementById('qcard-' + q);
+    if (card) paintCard(card, q);
+    updateControls();
+    if (state.filter === 'todo' && next !== '0') scheduleGridRerender();
+  }
+
+  function toggleStar(q) {
+    var idx = q - 1;
+    var next = cur.flags[idx] === '1' ? '0' : '1';
+    cur.flags[idx] = next;
+    lsSet(kFlg(cur.round, cur.period), cur.flags.join(''));
+    var card = document.getElementById('qcard-' + q);
+    if (card) paintCard(card, q);
+    updateControls();
+    if (state.filter === 'star' && next === '0') scheduleGridRerender();
+  }
+
+  function scrollToResult() {
+    var el = document.getElementById('resultSlot');
+    if (el && el.firstChild) el.firstChild.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function doGrade() {
+    if (cur.graded) { scrollToResult(); return; }
+    if (!cur.key) {
+      var details = document.getElementById('keyDetails');
+      details.open = true;
+      var ki = document.getElementById('keyInput');
+      if (ki.scrollIntoView) ki.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      ki.focus();
+      toast('이 교시 정답지가 없어요. 정답을 붙여넣고 저장해 주세요.');
+      return;
+    }
+    if (countAnswered() === 0) { toast('먼저 답을 체크해 주세요.'); return; }
+    lsSet(kGraded(cur.round, cur.period), '1');
+    cur.graded = true;
+    var g = gradeFor(cur.round, cur.period);
+    renderAllSolve();
+    scrollToResult();
+    var msg = '채점 완료 · ' + g.correct + ' / ' + cur.count + '점';
+    if (g.blank.length) msg += ' (빈칸 ' + g.blank.length + '개 오답 처리)';
+    toast(msg);
+  }
+
+  function cancelGrade() {
+    lsDel(kGraded(cur.round, cur.period));
+    cur.graded = false;
+    if (state.filter === 'wrong') state.filter = 'all';
+    renderAllSolve();
+    toast('채점을 취소했어요. 답을 고칠 수 있어요.');
+  }
+
+  function reflectScore() {
+    var g = gradeFor(cur.round, cur.period);
+    if (!g) return;
+    lsSet(kScore(cur.round, cur.period), String(g.correct));
+    renderScores();
+    renderResult();
+    toast('기출 점수 탭에 ' + g.correct + '점을 반영했어요.');
+  }
+
+  function jumpTo(q) {
+    var card = document.getElementById('qcard-' + q);
+    if (!card) {
+      state.filter = 'all';
+      renderGrid();
+      updateControls();
+      card = document.getElementById('qcard-' + q);
+    }
+    if (!card) return;
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.classList.remove('flash');
+    void card.offsetWidth;
+    card.classList.add('flash');
+    setTimeout(function () { card.classList.remove('flash'); }, 1400);
+  }
+
+  /* ============================================================
+     스케줄
+     ============================================================ */
+  function renderTasks() {
+    var list = document.getElementById('taskList');
+    var doneCount = 0;
+    var html = '';
+    TASKS.forEach(function (t) {
+      var done = lsGet('sw1_task_' + t.id) === '1';
+      if (done) doneCount++;
+      html += '<div class="task-item' + (done ? ' done' : '') + '" role="checkbox" aria-checked="' + (done ? 'true' : 'false') + '" tabindex="0" data-task="' + t.id + '">' +
+        '<div class="chk" aria-hidden="true">' + (done ? '✓' : '') + '</div>' +
+        '<div class="task-body">' +
+          '<div class="task-head"><span class="task-date">' + t.date + '</span><span class="badge ' + t.cls + '">' + t.tag + '</span></div>' +
+          '<div class="task-text">' + t.text + '</div>' +
+        '</div></div>';
+    });
+    list.innerHTML = html;
+    document.getElementById('progText').textContent = doneCount + ' / ' + TASKS.length + ' 완료';
+    document.getElementById('progFill').style.width = Math.round(doneCount / TASKS.length * 100) + '%';
+  }
+
+  function toggleTask(row) {
+    var id = row.dataset.task;
+    var next = lsGet('sw1_task_' + id) === '1' ? '0' : '1';
+    lsSet('sw1_task_' + id, next);
+    renderTasks();
+  }
+
+  /* ============================================================
+     기출 점수
+     ============================================================ */
+  function evalScore(r) {
+    var s1 = lsGet(kScore(r, 1));
+    var s2 = lsGet(kScore(r, 2));
+    var s3 = lsGet(kScore(r, 3));
+    if (s1 === null && s2 === null && s3 === null) return { total: null, label: '미입력', cls: '' };
+    if (s1 === '' && s2 === '' && s3 === '') return { total: null, label: '미입력', cls: '' };
+    var v1 = s1 ? Number(s1) : 0;
+    var v2 = s2 ? Number(s2) : 0;
+    var v3 = s3 ? Number(s3) : 0;
+    var total = v1 + v2 + v3;
+    var fails = [];
+    if (s1 !== null && s1 !== '' && v1 < 20) fails.push('1교시');
+    if (s2 !== null && s2 !== '' && v2 < 30) fails.push('2교시');
+    if (s3 !== null && s3 !== '' && v3 < 30) fails.push('3교시');
+    if (fails.length) return { total: total, label: '과락 (' + fails.join('·') + ')', cls: 'fail' };
+    if (total >= 120) return { total: total, label: '합격권', cls: 'pass' };
+    return { total: total, label: (120 - total) + '점 부족', cls: 'fail' };
+  }
+
+  function renderScores() {
+    var wrap = document.getElementById('scoreList');
+    var html = '';
+    ROUNDS.forEach(function (r) {
+      var ev = evalScore(r);
+      html += '<div class="score-row">' +
+        '<div class="score-top"><span class="score-round">제' + r + '회 기출</span>' +
+        '<span class="score-status ' + ev.cls + '" id="st-' + r + '">' + ev.label + '</span></div>' +
+        '<div class="score-inputs">' +
+          '<div class="inp-group"><label for="sc-' + r + '-1">1교시 (/50)</label><input id="sc-' + r + '-1" type="number" inputmode="numeric" min="0" max="50" data-r="' + r + '" data-p="1" placeholder="-"></div>' +
+          '<div class="inp-group"><label for="sc-' + r + '-2">2교시 (/75)</label><input id="sc-' + r + '-2" type="number" inputmode="numeric" min="0" max="75" data-r="' + r + '" data-p="2" placeholder="-"></div>' +
+          '<div class="inp-group"><label for="sc-' + r + '-3">3교시 (/75)</label><input id="sc-' + r + '-3" type="number" inputmode="numeric" min="0" max="75" data-r="' + r + '" data-p="3" placeholder="-"></div>' +
+        '</div>' +
+        '<div class="score-foot"><span>합계 (합격 120점)</span><b id="tot-' + r + '">' + (ev.total === null ? '-' : ev.total + ' / 200') + '</b></div>' +
+      '</div>';
+    });
+    wrap.innerHTML = html;
+    wrap.querySelectorAll('input').forEach(function (inp) {
+      var key = kScore(inp.dataset.r, inp.dataset.p);
+      var saved = lsGet(key);
+      if (saved !== null) inp.value = saved;
+      inp.addEventListener('input', function () {
+        lsSet(key, inp.value.trim());
+        var r = inp.dataset.r;
+        var ne = evalScore(r);
+        var st = document.getElementById('st-' + r);
+        st.textContent = ne.label;
+        st.className = 'score-status ' + ne.cls;
+        document.getElementById('tot-' + r).textContent = ne.total === null ? '-' : ne.total + ' / 200';
+      });
+    });
+  }
+
+  /* ============================================================
+     내보내기 · 불러오기
+     ============================================================ */
+  function dateStamp() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1); if (m.length < 2) m = '0' + m;
+    var day = String(d.getDate()); if (day.length < 2) day = '0' + day;
+    return d.getFullYear() + m + day;
+  }
+  function buildBackup() {
+    var data = {};
+    try {
+      for (var i = 0; i < window.localStorage.length; i++) {
+        var k = window.localStorage.key(i);
+        if (k && k.indexOf('sw1_') === 0 && k !== THEME_KEY) data[k] = window.localStorage.getItem(k);
+      }
+    } catch (e) { /* 아래 mem 합치기 */ }
+    Object.keys(mem).forEach(function (k) {
+      if (k.indexOf('sw1_') === 0 && k !== THEME_KEY && !Object.prototype.hasOwnProperty.call(data, k)) data[k] = mem[k];
+    });
+    return JSON.stringify({ app: 'sw1-exam', version: 1, exportedAt: new Date().toISOString(), data: data });
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error('copy failed'));
+      } catch (e) { reject(e); }
+    });
+  }
+  function setBackupStatus(msg, kind) {
+    var el = document.getElementById('backupStatus');
+    el.textContent = msg;
+    el.className = 'backup-status' + (kind ? ' ' + kind : '');
+  }
+  function doExport() {
+    var json = buildBackup();
+    var area = document.getElementById('backupArea');
+    area.value = json;
+    var count = 0;
+    try { count = Object.keys(JSON.parse(json).data).length; } catch (e) { count = 0; }
+    copyText(json).then(function () {
+      setBackupStatus('복사됐어요 (' + count + '개 항목). 다른 기기의 불러오기 칸에 붙여넣으세요.', 'ok');
+      toast('백업 JSON을 클립보드에 복사했어요.');
+    }).catch(function () {
+      area.focus();
+      area.select();
+      setBackupStatus('자동 복사가 안 됐어요. 아래 칸을 길게 눌러 전체 선택 후 복사해 주세요.', 'bad');
+    });
+  }
+  function validBackupValue(k, v) {
+    if (typeof v !== 'string' && typeof v !== 'number') return false;
+    var s = String(v);
+    if (/^sw1_ans_\d+_\d$/.test(k)) return /^[0-5]{1,100}$/.test(s);
+    if (/^sw1_flg_\d+_\d$/.test(k)) return /^[01]{1,100}$/.test(s);
+    if (/^sw1_key_\d+_\d$/.test(k)) return /^[1-5]{1,100}$/.test(s);
+    if (/^sw1_s_\d+_\d$/.test(k)) return /^\d{0,3}$/.test(s);
+    if (/^sw1_task_[a-z0-9]+$/.test(k)) return s === '0' || s === '1';
+    if (/^sw1_graded_\d+_\d$/.test(k)) return s === '0' || s === '1';
+    if (/^sw1_timer_\d+_\d$/.test(k)) {
+      try { var t = JSON.parse(s); return !!t && typeof t === 'object'; } catch (e) { return false; }
+    }
+    return false;
+  }
+  function doImport(raw) {
+    var obj = null;
+    try { obj = JSON.parse(String(raw || '').trim()); } catch (e) { obj = null; }
+    if (!obj || typeof obj !== 'object') {
+      setBackupStatus('JSON을 읽지 못했어요. 내보낸 내용을 그대로 붙여넣었는지 확인해 주세요.', 'bad');
+      return;
+    }
+    var data = (obj.data && typeof obj.data === 'object') ? obj.data : obj;
+    var applied = 0, skipped = 0;
+    Object.keys(data).forEach(function (k) {
+      if (!/^sw1_[a-z0-9_]+$/i.test(k) || k === THEME_KEY) { skipped++; return; }
+      var v = data[k];
+      if (!validBackupValue(k, v)) { skipped++; return; }
+      lsSet(k, String(v));
+      applied++;
+    });
+    if (!applied) {
+      setBackupStatus('불러올 항목이 없어요. 이 앱에서 내보낸 JSON인지 확인해 주세요.', 'bad');
+      return;
+    }
+    loadSession();
+    renderSegments();
+    syncKeyInput();
+    renderAllSolve();
+    renderTasks();
+    renderScores();
+    setBackupStatus(applied + '개 항목을 불러왔어요.' + (skipped ? ' (알 수 없는 항목 ' + skipped + '개는 건너뜀)' : ''), 'ok');
+    toast('백업을 불러왔어요.');
+  }
+  function doDownload() {
+    var json = buildBackup();
+    document.getElementById('backupArea').value = json;
+    try {
+      var blob = new Blob([json], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'sw1-exam-backup-' + dateStamp() + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      setBackupStatus('파일로 저장했어요.', 'ok');
+    } catch (e) {
+      setBackupStatus('파일 저장을 지원하지 않아요. 아래 칸의 텍스트를 복사해 주세요.', 'bad');
+    }
+  }
+
+  /* ============================================================
+     이벤트 연결
+     ============================================================ */
+  // 풀이 탭 — 선택
+  document.getElementById('roundSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-round]');
+    if (b) selectSession(Number(b.dataset.round), state.period);
+  });
+  document.getElementById('periodSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-period]');
+    if (b) selectSession(state.round, Number(b.dataset.period));
+  });
+
+  // 필터
+  document.getElementById('filterRow').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-filter]');
+    if (!b) return;
+    state.filter = b.dataset.filter;
+    renderGrid();
+    updateControls();
+  });
+
+  // 문제 카드
+  document.getElementById('qGrid').addEventListener('click', function (e) {
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    var card = e.target.closest('.q-card');
+    if (!card) return;
+    var q = Number(card.dataset.q);
+    if (btn.classList.contains('opt')) pickAnswer(q, Number(btn.dataset.v));
+    else if (btn.classList.contains('star')) toggleStar(q);
+  });
+
+  // 결과 카드
+  document.getElementById('resultSlot').addEventListener('click', function (e) {
+    var jump = e.target.closest('[data-jump]');
+    if (jump) { jumpTo(Number(jump.dataset.jump)); return; }
+    var act = e.target.closest('[data-act]');
+    if (!act) return;
+    if (act.dataset.act === 'cancel') cancelGrade();
+    else if (act.dataset.act === 'reflect') reflectScore();
+  });
+
+  // 채점 버튼
+  document.getElementById('gradeBtn').addEventListener('click', doGrade);
+  document.getElementById('fabGrade').addEventListener('click', doGrade);
+
+  // 타이머
+  document.getElementById('timerToggle').addEventListener('click', function () {
+    var t = readTimer(cur.round, cur.period);
+    var limit = cur.min * 60;
+    if (t.running) {
+      var e = Math.min(limit, timerElapsed(t));
+      lsSet(kTimer(cur.round, cur.period), JSON.stringify({ elapsed: Math.floor(e), running: false, start: 0 }));
+    } else {
+      var e2 = Math.floor(t.elapsed || 0);
+      if (e2 >= limit) return;
+      lsSet(kTimer(cur.round, cur.period), JSON.stringify({ elapsed: e2, running: true, start: Date.now() }));
+    }
+    updateTimerUI();
+  });
+  document.getElementById('timerReset').addEventListener('click', function () {
+    lsSet(kTimer(cur.round, cur.period), JSON.stringify({ elapsed: 0, running: false, start: 0 }));
+    updateTimerUI();
+    toast('타이머를 초기화했어요.');
+  });
+
+  // 정답지
+  document.getElementById('keyInput').addEventListener('input', function () {
+    var el = document.getElementById('keyPreview');
+    var raw = this.value;
+    if (!raw.trim()) { el.textContent = ''; el.className = 'key-preview'; return; }
+    var res = parseAnswerKey(raw, cur.count);
+    if (res.ok) {
+      el.textContent = cur.count + '문항 모두 인식했어요.';
+      el.className = 'key-preview ok';
+    } else {
+      el.textContent = res.message;
+      el.className = 'key-preview bad';
+    }
+  });
+  document.getElementById('keySave').addEventListener('click', function () {
+    var input = document.getElementById('keyInput');
+    var res = parseAnswerKey(input.value, cur.count);
+    if (!res.ok) {
+      var el = document.getElementById('keyPreview');
+      el.textContent = res.message;
+      el.className = 'key-preview bad';
+      toast('정답지를 확인해 주세요.');
+      return;
+    }
+    lsSet(kKey(cur.round, cur.period), res.key);
+    loadSession();
+    syncKeyInput();
+    renderAllSolve();
+    toast('정답지를 저장했어요 (' + cur.count + '문항).');
+  });
+  document.getElementById('keyReset').addEventListener('click', function () {
+    lsDel(kKey(cur.round, cur.period));
+    loadSession();
+    syncKeyInput();
+    renderAllSolve();
+    toast('기본 정답으로 되돌렸어요.');
+  });
+
+  // 답안 지우기 (두 번 눌러 확인)
+  var clearArm = null;
+  document.getElementById('clearAnsBtn').addEventListener('click', function () {
+    var btn = this;
+    if (!clearArm) {
+      btn.textContent = '한 번 더 누르면 답안을 지워요';
+      clearArm = setTimeout(function () { clearArm = null; btn.textContent = '이 교시 답안 지우기'; }, 3000);
+      return;
+    }
+    clearTimeout(clearArm);
+    clearArm = null;
+    btn.textContent = '이 교시 답안 지우기';
+    var zeros = '';
+    for (var i = 0; i < cur.count; i++) zeros += '0';
+    lsSet(kAns(cur.round, cur.period), zeros);
+    lsDel(kGraded(cur.round, cur.period));
+    loadSession();
+    if (state.filter !== 'all') state.filter = 'all';
+    renderAllSolve();
+    toast('답안을 지웠어요. 별표는 그대로 남아 있어요.');
+  });
+
+  // 스케줄
+  document.getElementById('taskList').addEventListener('click', function (e) {
+    var row = e.target.closest('.task-item');
+    if (row) toggleTask(row);
+  });
+  document.getElementById('taskList').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    var row = e.target.closest('.task-item');
+    if (!row) return;
+    e.preventDefault();
+    toggleTask(row);
+  });
+
+  // 테마
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var now = readTheme();
+    var next = now === 'auto' ? 'light' : (now === 'light' ? 'dark' : 'auto');
+    if (next === 'auto') lsDel(THEME_KEY); else lsSet(THEME_KEY, next);
+    applyTheme(next);
+  });
+
+  // 내보내기 · 불러오기
+  document.getElementById('btnExport').addEventListener('click', doExport);
+  document.getElementById('btnDownload').addEventListener('click', doDownload);
+  document.getElementById('btnImport').addEventListener('click', function () {
+    doImport(document.getElementById('backupArea').value);
+  });
+  document.getElementById('fileImport').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var fr = new FileReader();
+    fr.onload = function () {
+      document.getElementById('backupArea').value = String(fr.result || '');
+      doImport(String(fr.result || ''));
+    };
+    fr.readAsText(f);
+    this.value = '';
+  });
+
+  /* ============================================================
+     초기화
+     ============================================================ */
+  // 저장된 선택 복원 (세션 단위)
+  (function initSelection() {
+    var saved = null;
+    try { saved = JSON.parse(ssGet('sw1_sel') || 'null'); } catch (e) { saved = null; }
+    if (saved && ROUNDS.indexOf(Number(saved.round)) >= 0 && PERIODS[Number(saved.period)]) {
+      state.round = Number(saved.round);
+      state.period = Number(saved.period);
+    }
+  })();
+
+  loadSession();
+  renderSegments();
+  syncKeyInput();
+  renderAllSolve();
+  initTabs();
+  updateDday();
+  renderTasks();
+  renderScores();
+  applyTheme(readTheme());
+
+  // 공개 웹(GitHub Pages)에서는 Pickle 전용 prompt 링크를 숨긴다
+  if (/\.github\.io$/i.test(location.hostname)) {
+    document.querySelectorAll('.pickle-only').forEach(function (el) { el.hidden = true; });
+  }
+
+  // 타이머 1초마다
+  window.setInterval(updateTimerUI, 1000);
+
+  // GitHub Pages(PWA)에서만 서비스 워커 등록
+  if ('serviceWorker' in navigator && location.protocol === 'https:' && /\.github\.io$/i.test(location.hostname)) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () { /* 오프라인 캐시는 선택 사항 */ });
+    });
+  }
+})();
+</script>
+</body>
+</html>
