@@ -16,3 +16,4 @@
 .tabs{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 .tabs .tab{padding-left:2px;padding-right:2px;white-space:nowrap}
 body:has(#panel-cram.active) #fabGrade{display:none!important}
+.cram-note{margin:8px 0;line-height:1.7;font-size:15px}
