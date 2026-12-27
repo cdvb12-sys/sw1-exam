@@ -1,5 +1,5 @@
 /* 사복 1급 D-Day — 오프라인 캐시 (network-first) */
-const CACHE = 'sw1-exam-v4-r22-23';
+const CACHE = 'sw1-exam-v5-predict';
 const ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,8 @@ const ASSETS = [
   './questions-22.json',
   './questions-23.json',
   './questions-24.json',
+  './predict.html',
+  './predicted-25.json',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',

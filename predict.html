@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제25회 대비 예상문제</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:Pretendard,-apple-system,"Noto Sans KR",sans-serif;max-width:720px;margin:0 auto;padding:12px;line-height:1.6;word-break:keep-all}
+a{color:inherit}.note,.trend,.why{font-size:13px;opacity:.75}
+#chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+button{font:inherit;color:inherit;background:transparent;border:1px solid #8886;border-radius:11px;min-height:44px;padding:8px 12px}
+button.on{border-color:#7c5cd6;background:#7c5cd62a}
+.q{border:1px solid #8886;border-radius:14px;padding:12px;margin:12px 0}.q p{margin:0 0 8px;font-weight:700}
+.q button{display:block;width:100%;text-align:left;margin:6px 0}
+.q button.ok{border-color:#1c8a4c;background:#1c8a4c33}.q button.bad{border-color:#c0392b;background:#c0392b33}
+</style></head><body>
+<p><a href="./">← 기출 풀이로</a></p>
+<h1 id="title">예상문제</h1><p class="note" id="notice"></p>
+<div id="chips"></div><p class="trend" id="trend"></p><p><b id="score"></b> <button id="reset">이 과목 다시 풀기</button></p>
+<div id="list">불러오는 중…</div>
+<script>
+(function(){
+var KEY='sw1ui_pred',C='①②③④⑤',data,cur=0,pick={};
+try{pick=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(pick))}catch(e){}}
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function render(){
+  var s=data.subjects[cur],list=document.getElementById('list'),done=0,ok=0;
+  list.textContent='';
+  [].forEach.call(document.getElementById('chips').children,function(b,i){b.className=i===cur?'on':''});
+  document.getElementById('trend').textContent='최근 3년 출제 경향: '+s.trend;
+  s.questions.forEach(function(q,i){
+    var id=cur+'-'+i,a=pick[id],box=el('div','q');
+    box.appendChild(el('p','',(i+1)+'. '+q.stem));
+    q.options.forEach(function(o,j){
+      var v=j+1,b=el('button',a?(v===q.answer?'ok':v===a?'bad':''):'',C.charAt(j)+' '+o);
+      b.type='button';
+      b.onclick=function(){if(pick[id])return;pick[id]=v;save();var y=scrollY;render();scrollTo(0,y)};
+      box.appendChild(b);
+    });
+    if(a){done++;if(a===q.answer)ok++;box.appendChild(el('div','why',(a===q.answer?'정답. ':'오답. 정답 '+C.charAt(q.answer-1)+' · ')+q.why))}
+    list.appendChild(box);
+  });
+  document.getElementById('score').textContent=ok+' / '+done+' 정답';
+}
+document.getElementById('reset').onclick=function(){Object.keys(pick).forEach(function(k){if(k.split('-')[0]==cur)delete pick[k]});save();render()};
+fetch('predicted-25.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  data=d;document.getElementById('title').textContent=d.title;document.getElementById('notice').textContent=d.notice;
+  d.subjects.forEach(function(s,i){var b=el('button','',s.name);b.type='button';b.onclick=function(){cur=i;render()};document.getElementById('chips').appendChild(b)});
+  render();
+}).catch(function(){document.getElementById('list').textContent='문제를 불러오지 못했어요. 새로고침해 주세요.'});
+})();
+</script></body></html>
