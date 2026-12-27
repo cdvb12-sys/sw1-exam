@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>사복 1급 D-Day</title>
-<meta name="description" content="사회복지사 1급 기출 20~24회를 태블릿에서 풀고 자동 채점하는 공부 웹앱. 제24회는 문제 지문과 ①~⑤ 선지를 함께 보고 누르면 답이 체크되는 CBT 문제 보기, 다른 회차는 번호 옆 ①~⑤ OMR 간편 모드">
+<meta name="description" content="사회복지사 1급 기출 20~24회를 태블릿에서 풀고 자동 채점하는 공부 웹앱. 22~24회는 문제 지문과 ①~⑤ 선지를 함께 보고 누르면 답이 체크되는 CBT 문제 보기, 다른 회차는 번호 옆 ①~⑤ OMR 간편 모드">
 <meta name="theme-color" content="#2457d6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -369,7 +369,7 @@
     <div class="hero-top">
       <div>
         <h1>제25회 사복 1급</h1>
-        <p class="hero-sub">2027-01-16(토) 시험 · 제24회 CBT 문제 보기 · 원터치 답안 체크 · 자동 채점</p>
+        <p class="hero-sub">2027-01-16(토) 시험 · 22~24회 CBT 문제 보기 · 원터치 답안 체크 · 자동 채점</p>
       </div>
       <div class="hero-right">
         <button type="button" class="theme-btn" id="themeBtn" aria-label="화면 테마 바꾸기">테마 자동</button>
@@ -522,8 +522,8 @@
     <div class="card">
       <h2 class="card-title">정답지 안내</h2>
       <div class="note-block">
-        <b>제24회 최종정답 내장 (A형)</b>
-        <p>제24회(2026-01-17 시행) A형 최종정답을 앱에 넣어 뒀어요. 출처는 Q-Net 최종정답 게시물(2026-08-18 등록)의 HWP 원문이에요. 다른 회차는 큐넷 정답지에서 복사해 '풀이·채점' 탭의 정답지 칸에 붙여넣으면 그대로 채점돼요.</p>
+        <b>22~24회 최종정답 내장 (A형)</b>
+        <p>제24회(2026-01-17 시행) A형 최종정답을 앱에 넣어 뒀어요. 출처는 Q-Net 최종정답 게시물(2026-08-18 등록)의 HWP 원문이에요. 22·23회도 큐넷 원본 문제지(A형)와 최종정답을 넣었어요(출처: 한국산업인력공단 Q-Net, 공공누리 출처표시). 22회 3교시 19번은 모두 정답 처리돼요. 20·21회는 큐넷 정답지에서 복사해 '풀이·채점' 탭의 정답지 칸에 붙여넣으면 그대로 채점돼요.</p>
       </div>
       <div class="note-block">
         <b>정답 붙여넣기 형식</b>
@@ -589,9 +589,26 @@
       1: '25234331551414522152414235213215434213241353452434',
       2: '452543243231453141255532341334314334234152551522242245323154524311534515234',
       3: '212453531432115452435142311254242422154535343521333535145224125134525244231'
+    },
+    23: {
+      1: '23544143212524321154355133245451341342241515224132',
+      2: '554154132324152214344535132453224354513351241543124355242115215412325433454',
+      3: '541323144324353254451212555321421412453243425351311434224421531553451223341'
+    },
+    22: {
+      1: '12341521435413522435251343155531224321424231152534',
+      2: '435423521153425135124324355413133442232414552421521323145143322241555153244',
+      3: '315255544113441241933252332232554124533454411511244535322121454131351452244'
     }
   };
-  var OFFICIAL_LABEL = 'Q-Net 제24회 최종정답 (A형 · 2026-08-18 게시)';
+  var OFFICIAL_LABELS = {
+    24: 'Q-Net 제24회 최종정답 (A형 · 2026-08-18 게시)',
+    23: 'Q-Net 제23회 최종정답 (A형 · 2025-02-12 게시)',
+    22: 'Q-Net 제22회 최종정답 (A형 · 2024-03-04 게시)'
+  };
+  // 정답 문자 '9' = 최종정답에서 모두 정답 처리한 문항(제22회 3교시 19번)
+  function keyHit(a, k) { return a !== '0' && (k === '9' || a === k); }
+  function keyText(k) { return k === '9' ? '모두 정답' : CIRC[Number(k)]; }
 
   // 제24회 CBT 문제 데이터 — Q-Net 제24회 원본 문제지 PDF(1·2·3교시 A형)에서 추출
   //  1교시 50문항 · 2교시 75문항 · 3교시 75문항 (총 200문항)
@@ -682,13 +699,29 @@
     return s.slice(0, count);
   }
 
+  var QSETS = { 24: QDATA };
   function hasQData(r, p) {
-    var d = QDATA && QDATA[String(p)];
-    return !!(r === 24 && d && d.length);
+    var d = QSETS[r] && QSETS[r][String(p)];
+    return !!(d && d.length);
+  }
+  function loadRound(r) {
+    fetch('questions-' + r + '.json').then(function (res) {
+      if (!res.ok) throw new Error();
+      return res.json();
+    }).then(function (data) {
+      var set = {};
+      Object.keys(data.periods).forEach(function (p) {
+        set[p] = data.periods[p].questions.map(function (q) {
+          return { n: q.no, s: q.stem, b: q.box, o: q.options };
+        });
+      });
+      QSETS[r] = set;
+      if (cur && state.round === r) renderAllSolve();
+    }).catch(function () { /* 문제 파일을 못 읽으면 OMR 간편 모드 */ });
   }
   function getQ(r, p, no) {
     if (!hasQData(r, p)) return null;
-    return QDATA[String(p)][no - 1] || null;
+    return QSETS[r][String(p)][no - 1] || null;
   }
   function isCbt() { return !!state.cbt && hasQData(state.round, state.period); }
   function esc(s) {
@@ -843,7 +876,7 @@
 
   function formatKey(k) {
     if (!k) return '';
-    return k.replace(/(.{5})/g, '$1 ').trim();
+    return k.replace(/9/g, '*').replace(/(.{5})/g, '$1 ').trim();
   }
 
   /* ============================================================
@@ -860,7 +893,7 @@
     for (var i = 0; i < count; i++) {
       var a = ans.charAt(i) || '0';
       if (a === '0') blank.push(i + 1);
-      else if (a === key.charAt(i)) correct++;
+      else if (keyHit(a, key.charAt(i))) correct++;
       else wrong.push(i + 1);
     }
     return { correct: correct, wrong: wrong, blank: blank, count: count };
@@ -916,7 +949,7 @@
     if (cur.keySource === 'official') {
       st.textContent = '공식 정답 내장';
       st.className = 'pill ok';
-      desc.textContent = OFFICIAL_LABEL + ' · ' + cur.count + '문항';
+      desc.textContent = OFFICIAL_LABELS[cur.round] + ' · ' + cur.count + '문항';
     } else if (cur.keySource === 'custom') {
       st.textContent = '입력됨';
       st.className = 'pill ok';
@@ -959,7 +992,7 @@
     vo.setAttribute('aria-pressed', !cbt ? 'true' : 'false');
     var note = document.getElementById('viewNote');
     if (!avail) note.textContent = '이 회차는 OMR 간편 모드 (문제지 PDF는 큐넷·요약 탭)';
-    else if (cbt) note.textContent = '제24회 문제 지문·①~⑤ 선지 함께 보기 — 선지를 누르면 답이 체크돼요';
+    else if (cbt) note.textContent = '제' + state.round + '회 문제 지문·①~⑤ 선지 함께 보기 — 선지를 누르면 답이 체크돼요';
     else note.textContent = 'OMR 간편 모드 — 번호 옆 ①~⑤ 버튼만 보여줘요';
   }
 
@@ -1062,7 +1095,7 @@
     var status = 'none';
     if (cur.graded) {
       if (a === '0') status = 'blank';
-      else if (a === keyIdx) status = 'ok';
+      else if (keyHit(a, keyIdx)) status = 'ok';
       else status = 'bad';
     }
     card.dataset.status = status;
@@ -1075,8 +1108,8 @@
       sel = a === v;
       b.classList.toggle('sel', sel);
       b.setAttribute('aria-pressed', sel ? 'true' : 'false');
-      b.classList.toggle('is-correct', !!(cur.graded && v === keyIdx));
-      b.classList.toggle('is-wrong', !!(cur.graded && sel && v !== keyIdx));
+      b.classList.toggle('is-correct', !!(cur.graded && keyHit(v, keyIdx)));
+      b.classList.toggle('is-wrong', !!(cur.graded && sel && !keyHit(v, keyIdx)));
       if (cur.graded) b.setAttribute('aria-disabled', 'true');
       else b.removeAttribute('aria-disabled');
     }
@@ -1085,8 +1118,8 @@
       b = lines[i];
       v = b.dataset.v;
       sel = a === v;
-      var isCorr = !!(cur.graded && v === keyIdx);
-      var isWrong = !!(cur.graded && sel && v !== keyIdx);
+      var isCorr = !!(cur.graded && keyHit(v, keyIdx));
+      var isWrong = !!(cur.graded && sel && !keyHit(v, keyIdx));
       b.classList.toggle('sel', sel);
       b.classList.toggle('is-correct', isCorr);
       b.classList.toggle('is-wrong', isWrong);
@@ -1099,8 +1132,8 @@
     var fb = card.querySelector('.q-fb');
     if (cur.graded) {
       if (status === 'ok') fb.textContent = '정답 ' + CIRC[Number(a)];
-      else if (status === 'bad') fb.textContent = '내 답 ' + CIRC[Number(a)] + ' · 정답 ' + CIRC[Number(keyIdx)];
-      else fb.textContent = '빈칸 · 정답 ' + CIRC[Number(keyIdx)];
+      else if (status === 'bad') fb.textContent = '내 답 ' + CIRC[Number(a)] + ' · 정답 ' + keyText(keyIdx);
+      else fb.textContent = '빈칸 · 정답 ' + keyText(keyIdx);
       fb.hidden = false;
     } else {
       fb.hidden = true;
@@ -1774,6 +1807,8 @@
   syncKeyInput();
   renderAllSolve();
   initTabs();
+  loadRound(23);
+  loadRound(22);
   updateDday();
   renderTasks();
   renderScores();
