@@ -1,0 +1,18 @@
+.cram-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+#cramRoot .card .btn{margin:4px 6px 4px 0;min-height:44px}
+#cramRoot .card .btn.wide{width:100%}
+.cram-meta{color:var(--muted);font-size:13px;margin:4px 8px 4px 0}
+.cram-box{background:var(--surface-2);border-radius:12px;padding:10px 14px;margin:8px 0}
+#cramRoot .card .btn.cram-opt{display:block;width:100%;text-align:left;white-space:normal;line-height:1.6;height:auto;padding:10px 12px}
+#cramRoot .card .btn.cram-right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+#cramRoot .card .btn.cram-wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+#cramRoot .card .btn.cram-subject{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;white-space:normal}
+.cram-low{color:var(--bad)}
+.cram-card summary{cursor:pointer;line-height:1.6;min-height:36px}
+.cram-card.known{opacity:.65}
+.cram-card ul{margin:10px 0;padding-left:20px;line-height:1.8}
+.cram-hint{font-weight:700;color:var(--accent)}
+.cram-link{display:inline-block;margin-left:8px;color:var(--accent);font-size:14px}
+.tabs{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.tabs .tab{padding-left:2px;padding-right:2px;white-space:nowrap}
+body:has(#panel-cram.active) #fabGrade{display:none!important}

@@ -361,6 +361,7 @@
     * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
 </style>
+<link rel="stylesheet" href="./cram.css">
 </head>
 <body>
 <div class="wrap">
@@ -394,6 +395,7 @@
 
   <nav class="tabs" role="tablist" aria-label="사복 1급 메뉴">
     <button type="button" class="tab active" id="tab-solve" data-tab="solve" role="tab" aria-selected="true" aria-controls="panel-solve">풀이·채점</button>
+    <button type="button" class="tab" id="tab-cram" data-tab="cram" role="tab" aria-selected="false" aria-controls="panel-cram">암기</button>
     <button type="button" class="tab" id="tab-plan" data-tab="plan" role="tab" aria-selected="false" aria-controls="panel-plan">스케줄</button>
     <button type="button" class="tab" id="tab-score" data-tab="score" role="tab" aria-selected="false" aria-controls="panel-score">기출 점수</button>
     <button type="button" class="tab" id="tab-links" data-tab="links" role="tab" aria-selected="false" aria-controls="panel-links">큐넷·요약</button>
@@ -501,6 +503,8 @@
       <div class="backup-status" id="backupStatus" aria-live="polite"></div>
     </details>
   </section>
+
+  <section id="panel-cram" class="panel" role="tabpanel" aria-labelledby="tab-cram"><div id="cramRoot"></div></section>
 
   <!-- ================= 큐넷 · 요약 ================= -->
   <section id="panel-links" class="panel" role="tabpanel" aria-labelledby="tab-links">
@@ -1791,5 +1795,6 @@
   }
 })();
 </script>
+<script src="./cram.js"></script>
 </body>
 </html>

@@ -1,8 +1,11 @@
 /* 사복 1급 D-Day — 오프라인 캐시 (network-first) */
-const CACHE = 'sw1-exam-v2-cbt';
+const CACHE = 'sw1-exam-v3-cram';
 const ASSETS = [
   './',
   './index.html',
+  './cram.js',
+  './cram.css',
+  './questions-24.json',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
