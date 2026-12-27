@@ -1,5 +1,5 @@
 /* 사복 1급 D-Day — 오프라인 캐시 (network-first) */
-const CACHE = 'sw1-exam-v1';
+const CACHE = 'sw1-exam-v2-cbt';
 const ASSETS = [
   './',
   './index.html',
